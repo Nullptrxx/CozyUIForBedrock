@@ -1,0 +1,38 @@
+{
+  "manifest_validation_screen@common.base_screen": {
+    "$screen_background_control": "common.screen_background",
+    "$screen_background_alpha": 0.65,
+    "$screen_animations": [],
+    "$background_animations": [],
+    "force_render_below": true,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_cancel",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "global"
+      },
+      {
+        "from_button_id": "button.menu_tab_left",
+        "to_button_id": "button.menu_tab_left",
+        "mapping_type": "global",
+        "scope": "view"
+      },
+      {
+        "from_button_id": "button.menu_tab_right",
+        "to_button_id": "button.menu_tab_right",
+        "mapping_type": "global",
+        "scope": "view"
+      }
+    ],
+    "variables": [
+      {
+        "$screen_content": "cozy_screen:manifest_validation.manifest_validation_screen_content",
+        "requires": "$pack_about_screen"
+      },
+      {
+        "$screen_content": "manifest_validation.manifest_validation_screen_content",
+        "requires": "(not $pack_about_screen)"
+      }
+    ]
+  }
+}

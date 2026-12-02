@@ -1,0 +1,602 @@
+{
+  "namespace": "cozy_screen:start",
+  "screen_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "title_panel_content@common_art.start_title_panel_content": {
+          "offset": [0.0, 10.0],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle"
+        }
+      },
+      {
+        "button_content@cozy_screen:start.button_content": {}
+      },
+      {
+        "version_label": {
+          "type": "label",
+          "size": ["default", 10.0],
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "layer": 2,
+          "color": "$main_header_text_color",
+          "text": "#version",
+          "font_type": "$cozy_global_font_type",
+          "bindings": [
+            {
+              "binding_name": "#version"
+            }
+          ]
+        }
+      },
+      {
+        "copyright_label": {
+          "type": "label",
+          "size": ["default", 10.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "layer": 2,
+          "color": "$main_header_text_color",
+          "text": "menu.copyright",
+          "font_type": "$cozy_global_font_type"
+        }
+      },
+      {
+        "gathering@start.gathering_panel": {
+          "ignored": true
+        }
+      }
+    ]
+  },
+  "button_content": {
+    "type": "stack_panel",
+    "size": ["100.0%cm", "100.0%c"],
+    "offset": [25.0, 15.0],
+    "controls": [
+      {
+        "playgame@cozy_screen:start.big_button_template": {
+          "$pressed_button_name": "$play_button_target",
+          "$button_text": "menu.play"
+        }
+      },
+      {
+        "padding_1": {
+          "type": "panel",
+          "size": [0.0, 3.0],
+          "ignored": "(not $cozy_title_screen_server_button)"
+        }
+      },
+      {
+        "sever@cozy_screen:start.big_button_template": {
+          "$pressed_button_name": "button.menu_servers",
+          "$button_text": "menu.servers",
+          "ignored": "(not $cozy_title_screen_server_button)"
+        }
+      },
+      {
+        "padding_2": {
+          "type": "panel",
+          "size": [0.0, 3.0]
+        }
+      },
+      {
+        "store@cozy_screen:start.big_button_template": {
+          "$pressed_button_name": "button.menu_store",
+          "$button_text": "menu.store"
+        }
+      },
+      {
+        "padding_3": {
+          "type": "panel",
+          "size": [0.0, 3.0]
+        }
+      },
+      {
+        "skin@cozy_screen:start.big_button_template": {
+          "$pressed_button_name": "button.menu_skins",
+          "$button_text": "profileScreen.header"
+        }
+      },
+      {
+        "padding_4": {
+          "type": "panel",
+          "size": [0.0, 3.0]
+        }
+      },
+      {
+        "gathering@cozy_screen:start.big_button_template": {
+          "$pressed_button_name": "button.gathering",
+          "$button_text": "gathering.button.join.liveEventFallback",
+          "bindings": [
+            {
+              "binding_name": "#gathering_enabled",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "padding_5": {
+          "type": "panel",
+          "size": [0.0, 3.0],
+          "bindings": [
+            {
+              "binding_name": "#gathering_enabled",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "horizontal_panel": {
+          "type": "stack_panel",
+          "size": ["100.0%c", "100.0%cm"],
+          "orientation": "horizontal",
+          "controls": [
+            {
+              "😁😁😁": {
+                "type": "panel",
+                "size": ["100.0%c", "100.0%cm"],
+                "controls": [
+                  {
+                    "😁😁😁": {
+                      "type": "stack_panel",
+                      "size": ["100.0%c", "100.0%cm"],
+                      "offset": [-23.0, 0.0],
+                      "orientation": "horizontal",
+                      "controls": [
+                        {
+                          "notification@cozy_screen:start.ssmall_button_template": {
+                            "$pressed_button_name": "button.menu_inbox",
+                            "$icon": "notification"
+                          }
+                        },
+                        {
+                          "padding_1": {
+                            "type": "panel",
+                            "size": [3.0, 3.0]
+                          }
+                        },
+                        {
+                          "setting@cozy_screen:start.small_button_template": {
+                            "$pressed_button_name": "button.menu_settings",
+                            "$button_text": "menu.settings"
+                          }
+                        },
+                        {
+                          "padding_2": {
+                            "type": "panel",
+                            "size": [3.0, 3.0]
+                          }
+                        },
+                        {
+                          "exit@cozy_screen:start.small_button_template": {
+                            "$pressed_button_name": "button.menu_exit",
+                            "$button_text": "progressScreen.dialog.button.leave"
+                          }
+                        },
+                        {
+                          "padding_3": {
+                            "type": "panel",
+                            "size": [3.0, 3.0]
+                          }
+                        },
+                        {
+                          "profile@cozy_screen:start.ssmall_button_template": {
+                            "$pressed_button_name": "button.menu_profile",
+                            "$icon": "profile"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "big_button_template@common.button": {
+    "size": ["200.0px", "20.0px"],
+    "controls": [
+      {
+        "button_text": {
+          "type": "label",
+          "layer": 5,
+          "text": "$button_text",
+          "font_scale_factor": 1.0
+        }
+      },
+      {
+        "default": {
+          "type": "image",
+          "texture": "cozy/sprites/start/big_button_default",
+          "nineslice_size": 0
+        }
+      },
+      {
+        "pressed@big_button_animation_hover": {}
+      },
+      {
+        "hover@big_button_animation_hover": {}
+      }
+    ]
+  },
+  "big_button_animation_hover": {
+    "type": "panel",
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "ignored": "$cozy_low_perf_button_hover_animation",
+          "controls": [
+            {
+              "hover_animation": {
+                "type": "image",
+                "size": ["100.0%", "100.0%"],
+                "ignored": "(not $cozy_button_hover_animation)",
+                "texture": "cozy/sprites/start/big_button_animation_hover",
+                "nineslice_size": 0,
+                "uv": "@cozy_screen:start.big_button_hover_animation",
+                "uv_size": [800.0, 80.0],
+                "disable_anim_fast_forward": true
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "size": ["100.0%", "100.0%"],
+                "ignored": "$cozy_button_hover_animation",
+                "texture": "cozy/sprites/start/big_button_hover",
+                "nineslice_size": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "low_performance": {
+          "type": "panel",
+          "ignored": "(not $cozy_low_perf_button_hover_animation)",
+          "controls": [
+            {
+              "big_button_frame@cozy_screen:start.big_button_frame": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "big_button_hover_animation": {
+    "anim_type": "flip_book",
+    "initial_uv": [0.0, 0.0],
+    "frame_count": 16,
+    "frame_step": 800,
+    "fps": 16,
+    "reversible": true,
+    "easing": "linear"
+  },
+  "small_button_template@common.button": {
+    "size": ["97.5px", "20.0px"],
+    "controls": [
+      {
+        "button_text": {
+          "type": "label",
+          "layer": 5,
+          "text": "$button_text",
+          "font_scale_factor": 1.0
+        }
+      },
+      {
+        "default": {
+          "type": "image",
+          "texture": "cozy/sprites/start/small_button_default",
+          "nineslice_size": 0
+        }
+      },
+      {
+        "pressed@small_button_animation_hover": {}
+      },
+      {
+        "hover@small_button_animation_hover": {}
+      }
+    ]
+  },
+  "ssmall_button_template@common.button": {
+    "size": ["20.0px", "20.0px"],
+    "controls": [
+      {
+        "icon": {
+          "type": "image",
+          "size": ["75.0%", "75.0%"],
+          "layer": 5,
+          "texture": "('cozy/sprites/start/' + $icon)"
+        }
+      },
+      {
+        "default": {
+          "type": "image",
+          "texture": "cozy/sprites/square_button_default",
+          "nineslice_size": 0
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "cozy/sprites/square_button_hover",
+          "nineslice_size": 0
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "cozy/sprites/square_button_hover",
+          "nineslice_size": 0
+        }
+      }
+    ]
+  },
+  "small_button_animation_hover": {
+    "type": "panel",
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "ignored": "$cozy_low_perf_button_hover_animation",
+          "controls": [
+            {
+              "hover_animation": {
+                "type": "image",
+                "size": ["100.0%", "100.0%"],
+                "ignored": "(not $cozy_button_hover_animation)",
+                "texture": "cozy/sprites/start/small_button_animation_hover",
+                "nineslice_size": 0,
+                "uv": "@cozy_screen:start.small_button_hover_animation",
+                "uv_size": [400.0, 80.0],
+                "disable_anim_fast_forward": true
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "size": ["100.0%", "100.0%"],
+                "ignored": "$cozy_button_hover_animation",
+                "texture": "cozy/sprites/start/small_button_hover",
+                "nineslice_size": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "low_performance": {
+          "type": "panel",
+          "ignored": "(not $cozy_low_perf_button_hover_animation)",
+          "controls": [
+            {
+              "small_button_frame@cozy_screen:start.small_button_frame": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "small_button_hover_animation": {
+    "anim_type": "flip_book",
+    "initial_uv": [0.0, 0.0],
+    "frame_count": 16,
+    "frame_step": 400,
+    "fps": 16,
+    "reversible": true,
+    "easing": "linear"
+  },
+  "big_button_frame": {
+    "type": "panel",
+    "$total_frames": 16,
+    "$frame_duration": 0.1,
+    "controls": [
+      {
+        "0@cozy_common:container.frame_image": {
+          "$frame_index": 0,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_0"
+        }
+      },
+      {
+        "1@cozy_common:container.frame_image": {
+          "$frame_index": 1,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_1"
+        }
+      },
+      {
+        "2@cozy_common:container.frame_image": {
+          "$frame_index": 2,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_2"
+        }
+      },
+      {
+        "3@cozy_common:container.frame_image": {
+          "$frame_index": 3,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_3"
+        }
+      },
+      {
+        "4@cozy_common:container.frame_image": {
+          "$frame_index": 4,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_4"
+        }
+      },
+      {
+        "5@cozy_common:container.frame_image": {
+          "$frame_index": 5,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_5"
+        }
+      },
+      {
+        "6@cozy_common:container.frame_image": {
+          "$frame_index": 6,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_6"
+        }
+      },
+      {
+        "7@cozy_common:container.frame_image": {
+          "$frame_index": 7,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_7"
+        }
+      },
+      {
+        "8@cozy_common:container.frame_image": {
+          "$frame_index": 8,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_8"
+        }
+      },
+      {
+        "9@cozy_common:container.frame_image": {
+          "$frame_index": 9,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_9"
+        }
+      },
+      {
+        "10@cozy_common:container.frame_image": {
+          "$frame_index": 10,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_10"
+        }
+      },
+      {
+        "11@cozy_common:container.frame_image": {
+          "$frame_index": 11,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_11"
+        }
+      },
+      {
+        "12@cozy_common:container.frame_image": {
+          "$frame_index": 12,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_12"
+        }
+      },
+      {
+        "13@cozy_common:container.frame_image": {
+          "$frame_index": 13,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_13"
+        }
+      },
+      {
+        "14@cozy_common:container.frame_image": {
+          "$frame_index": 14,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_14"
+        }
+      },
+      {
+        "15@cozy_common:container.frame_image": {
+          "$frame_index": 15,
+          "texture": "cozy/sprites/start/low_performance/big/big_button_animation_hover_15"
+        }
+      }
+    ]
+  },
+  "small_button_frame": {
+    "type": "panel",
+    "$total_frames": 16,
+    "$frame_duration": 0.1,
+    "controls": [
+      {
+        "0@cozy_common:container.frame_image": {
+          "$frame_index": 0,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_0"
+        }
+      },
+      {
+        "1@cozy_common:container.frame_image": {
+          "$frame_index": 1,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_1"
+        }
+      },
+      {
+        "2@cozy_common:container.frame_image": {
+          "$frame_index": 2,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_2"
+        }
+      },
+      {
+        "3@cozy_common:container.frame_image": {
+          "$frame_index": 3,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_3"
+        }
+      },
+      {
+        "4@cozy_common:container.frame_image": {
+          "$frame_index": 4,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_4"
+        }
+      },
+      {
+        "5@cozy_common:container.frame_image": {
+          "$frame_index": 5,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_5"
+        }
+      },
+      {
+        "6@cozy_common:container.frame_image": {
+          "$frame_index": 6,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_6"
+        }
+      },
+      {
+        "7@cozy_common:container.frame_image": {
+          "$frame_index": 7,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_7"
+        }
+      },
+      {
+        "8@cozy_common:container.frame_image": {
+          "$frame_index": 8,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_8"
+        }
+      },
+      {
+        "9@cozy_common:container.frame_image": {
+          "$frame_index": 9,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_9"
+        }
+      },
+      {
+        "10@cozy_common:container.frame_image": {
+          "$frame_index": 10,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_10"
+        }
+      },
+      {
+        "11@cozy_common:container.frame_image": {
+          "$frame_index": 11,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_11"
+        }
+      },
+      {
+        "12@cozy_common:container.frame_image": {
+          "$frame_index": 12,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_12"
+        }
+      },
+      {
+        "13@cozy_common:container.frame_image": {
+          "$frame_index": 13,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_13"
+        }
+      },
+      {
+        "14@cozy_common:container.frame_image": {
+          "$frame_index": 14,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_14"
+        }
+      },
+      {
+        "15@cozy_common:container.frame_image": {
+          "$frame_index": 15,
+          "texture": "cozy/sprites/start/low_performance/small/small_button_animation_hover_15"
+        }
+      }
+    ]
+  }
+}

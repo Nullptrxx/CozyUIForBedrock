@@ -1,0 +1,18 @@
+{
+  "grindstone_screen@cozy_common:container.container_screen_common": {
+    "force_render_below": "$cozy_container_hud_render",
+    "$container|default": "grindstone",
+    "$screen_content": "cozy_screen:grindstone.screen_content",
+    "close_on_player_hurt": "$cozy_close_container_on_hurt",
+    "variables": [
+      {
+        "requires": "$desktop_screen",
+        "$screen_content": "cozy_screen:grindstone.screen_content"
+      },
+      {
+        "requires": "$pocket_screen",
+        "$screen_content": "cozy_screen:grindstone.screen_content"
+      }
+    ]
+  }
+}

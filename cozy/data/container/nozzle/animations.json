@@ -1,0 +1,123 @@
+{
+  "namespace": "cozy_animations:container",
+
+  "container_animation_size_enter_push": {
+    "anim_type": "size",
+    "from": [0.0, 0.0],
+    "to": "$size",
+    "easing": "out_cubic",
+    "duration": "$cozy_container_scale_animation_duration",
+    "play_event": "screen.entrance_push",
+    "end_event": "screen.entrance_end"
+  },
+
+  "container_animation_size_enter_pop": {
+    "anim_type": "size",
+    "from": [0.0, 0.0],
+    "to": "$size",
+    "easing": "out_cubic",
+    "duration": "$cozy_container_scale_animation_duration",
+    "play_event": "screen.entrance_pop",
+    "end_event": "screen.entrance_end"
+  },
+
+  "container_animation_size_exit_push": {
+    "anim_type": "size",
+    "to": [0.0, 0.0],
+    "from": "$size",
+    "easing": "in_cubic",
+    "duration": "$cozy_container_scale_animation_duration",
+    "play_event": "screen.exit_push",
+    "end_event": "screen.exit_end"
+  },
+
+  "container_animation_size_exit_pop": {
+    "anim_type": "size",
+    "to": [0.0, 0.0],
+    "from": "$size",
+    "easing": "in_cubic",
+    "duration": "$cozy_container_scale_animation_duration",
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+  
+  "container_animation_offset_enter_push": {
+    "anim_type": "offset",
+    "from": [0.0, -25.0],
+    "to": [0.0, 0.0],
+    "easing": "out_cubic",
+    "duration": "$cozy_container_translation_animation_duration",
+    "play_event": "screen.entrance_push",
+    "end_event": "screen.entrance_end"
+  },
+
+  "container_animation_offset_enter_pop": {
+    "anim_type": "offset",
+    "from": [0.0, -25.0],
+    "to": [0.0, 0.0],
+    "easing": "out_cubic",
+    "duration": "$cozy_container_translation_animation_duration",
+    "play_event": "screen.entrance_pop",
+    "end_event": "screen.entrance_end"
+  },
+
+  "container_animation_offset_exit_push": {
+    "anim_type": "offset",
+    "to": [0.0, -25.0],
+    "from": [0.0, 0.0],
+    "easing": "in_cubic",
+    "duration": "$cozy_container_translation_animation_duration",
+    "play_event": "screen.exit_push",
+    "end_event": "screen.exit_end"
+  },
+
+  "container_animation_offset_exit_pop": {
+    "anim_type": "offset",
+    "to": [0.0, -25.0],
+    "from": [0.0, 0.0],
+    "easing": "in_cubic",
+    "duration": "$cozy_container_translation_animation_duration",
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+
+  "container_animation_alpha_exit_push": {
+    "anim_type": "alpha",
+    "easing": "out_cubic",
+    "duration": "$transition_time_push",
+    "from": 1.0,
+    "to": 0.0,
+    "play_event": "screen.exit_push",
+    "end_event": "screen.exit_end"
+  },
+
+  "container_animation_alpha_exit_pop": {
+    "anim_type": "alpha",
+    "easing": "out_cubic",
+    "duration": "$transition_time_pop",
+    "from": 1.0,
+    "to": 0.0,
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+
+  "container_animation_alpha_enter_push": {
+    "anim_type": "alpha",
+    "easing": "out_cubic",
+    "duration": "$transition_time_push",
+    "from": 0.0,
+    "to": 1.0,
+    "play_event": "screen.entrance_push",
+    "end_event": "screen.entrance_end"
+  },
+
+  "container_animation_alpha_enter_pop": {
+    "anim_type": "alpha",
+    "easing": "out_cubic",
+    "duration": "$transition_time_pop",
+    "from": 0.0,
+    "to": 1.0,
+    "play_event": "screen.entrance_pop",
+    "end_event": "screen.entrance_end"
+  }
+}

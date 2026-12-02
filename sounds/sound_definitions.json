@@ -1,0 +1,12 @@
+{
+  "random.click": {
+    "sounds": [
+      {
+        "volume": 0.2,
+        "name": "cozy/sounds/click_new",
+        "load_on_low_memory": true
+      }
+    ],
+    "category": "ui"
+  }
+}

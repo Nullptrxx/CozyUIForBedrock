@@ -1,0 +1,549 @@
+{
+  "chat_grid_item": {
+    "type": "panel",
+    "size": ["100.0%-2.0px", "100.0%c"],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "(not #on_new_death_screen)",
+        "binding_name_override": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "chat_background": {
+          "type": "image",
+          "size": ["100.0%", "100.0%c"],
+          "alpha": "$chat_background_opacity",
+          "texture": "textures/ui/Black",
+          "anims": ["@hud.cozy_anim_chat_bg_entrance", "@hud.anim_chat_bg_wait"],
+          "controls": [
+            {
+              "chat_text@chat_label": {
+                "offset": [2.0, 0.0],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "chat_panel": {
+    "ignored": "$cozy_bottom_left_chat_panel"
+  },
+
+  "cozy_anim_chat_bg_entrance": {
+    "ignored": "(not $cozy_chat_panel_slide_animation)",
+    "anim_type": "offset",
+    "easing": "out_quart",
+    "duration": "$cozy_chat_panel_slide_duration",
+    "from": ["-100.0%", 0.0],
+    "to": [0.0, 0.0],
+    "next": "@hud.cozy_anim_chat_bg_wait"
+  },
+
+  "cozy_anim_chat_bg_wait": {
+    "anim_type": "wait",
+    "duration": "$chat_item_lifetime",
+    "next": "@hud.cozy_anim_chat_bg_exit"
+  },
+
+  "cozy_anim_chat_bg_exit": {
+    "anim_type": "offset",
+    "easing": "in_quart",
+    "destroy_at_end": "chat_grid_item",
+    "duration": "$cozy_chat_panel_slide_duration",
+    "to": ["-100.0%", 0.0],
+    "from": [0.0, 0.0]
+  },
+
+  "gui_hotbar_grid_item": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "selected": {
+              "type": "image",
+              "size": [24.0, 24.0],
+              "ignored": "$cozy_hotbar_selector_gradient_animation",
+              "layer": 2,
+              "alpha": 1.0,
+              "texture": "cozy/icon/selection/hotbar_selection_0",
+              "bindings": [
+                {
+                  "binding_name": "#slot_selected",
+                  "binding_name_override": "#visible",
+                  "binding_type": "collection",
+                  "binding_collection_name": "$hotbar_collection_name"
+                }
+              ]
+            }
+          },
+          {
+            "gradient_selected@hud.gradient_selected": {
+              "ignored": "(not $cozy_hotbar_selector_gradient_animation)"
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "item_name_text_root": {
+    "ignored": "$cozy_hide_enchant_text_in_tooltip"
+  },
+
+  "gradient_selected": {
+    "type": "image",
+    "size": [24.0, 24.0],
+    "layer": 2,
+    "alpha": 1.0,
+    "texture": "cozy/icon/selection/hotbar_selection_merged",
+    "uv": "@hud.selected_animation",
+    "uv_size": [92.0, 92.0],
+    "disable_anim_fast_forward": true,
+    "bindings": [
+      {
+        "binding_name": "#slot_selected",
+        "binding_name_override": "#visible",
+        "binding_type": "collection",
+        "binding_collection_name": "$hotbar_collection_name"
+      }
+    ]
+  },
+
+  "selected_animation": {
+    "anim_type": "flip_book",
+    "initial_uv": [0.0, 0.0],
+    "frame_count": 8,
+    "frame_step": 92,
+    "fps": 0.05,
+    "reversible": true,
+    "easing": "linear"
+  },
+
+  "hotbar_slot_selected_image": {
+    "ignored": true
+  },
+
+  "hotbar_chooser": {
+    "size": ["180.0px", "0.0px"],
+    "clips_children": true
+  },
+
+  "empty_progress_bar": {
+    "alpha": 0.0
+  },
+
+  "full_progress_bar": {
+    "alpha": 0.0
+  },
+
+  "progress_bar_nub": {
+    "alpha": 0.0
+  },
+
+  "hotbar_hud_item_icon@common.item_renderer": {
+    "$item_collection_name": "$hotbar_collection_name",
+    "layer": 100,
+    "property_bag": {
+      "force_update": true
+    }
+  },
+
+  "cozy_hotbar_panel": {
+    "type": "input_panel",
+    "size": ["100.0%c", "100.0%cm"],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "prevent_touch_input": true,
+    "bindings": [
+      {
+        "binding_type": "global",
+        "binding_name": "#hud_visible",
+        "binding_name_override": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "exp_stack_panel": {
+          "type": "stack_panel",
+          "size": ["180.0px", "5.0px"],
+          "offset": [0.0, -6.0],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "clips_children": true,
+          "orientation": "horizontal",
+          "controls": [
+            {
+              "exp_panel": {
+                "type": "panel",
+                "size": ["180.0px", "5.0px"],
+                "bindings": [
+                  {
+                    "binding_name": "#hotbar_with_xp_bar",
+                    "binding_name_override": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "full_progress_bar": {
+                      "type": "image",
+                      "ignored": "$cozy_xp_bar_gradient_animation",
+                      "layer": 2,
+                      "texture": "cozy/icon/experience_bar_progress/experience_bar_progress_0",
+                      "clip_direction": "left",
+                      "clip_pixelperfect": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#exp_progress",
+                          "binding_name_override": "#clip_ratio",
+                          "binding_type": "global"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "full_progress_bar_gradient@hud.gradient_experience_bar_progress": {
+                      "ignored": "(not $cozy_xp_bar_gradient_animation)",
+                      "clip_direction": "left",
+                      "clip_pixelperfect": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#exp_progress",
+                          "binding_name_override": "#clip_ratio",
+                          "binding_type": "global"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "empty_progress_bar": {
+                      "type": "image",
+                      "texture": "cozy/icon/experience_bar_progress/exp_empty_bar_progress"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "horse_jump_renderer@hud.horse_jump_renderer": {
+                "size": ["100.0%", "5.0px"],
+                "layer": 7,
+                "bindings": [
+                  {
+                    "binding_name": "#hotbar_no_xp_bar",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "locator_bar": {
+                "type": "custom",
+                "size": ["100.0%", "5.0px"],
+                "layer": 7,
+                "renderer": "locator_bar",
+                "bindings": [
+                  {
+                    "binding_name": "#hotbar_with_locator_bar",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hotbar_stack_panel": {
+          "type": "stack_panel",
+          "size": ["100.0%c", "100.0%cm"],
+          "orientation": "horizontal",
+          "controls": [
+            {
+              "offhand_panel": {
+                "type": "panel",
+                "size": [0.0, 22.0],
+                "controls": [
+                  {
+                    "offhand_slot_panel@cozy_screen:hud.offhand_slot_panel": {
+                      "offset": [-8.0, 0.0],
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "hotbar_bg": {
+                "type": "image",
+                "size": ["100.0%c", 22.0],
+                "texture": "cozy/icon/hotbar",
+                "controls": [
+                  {
+                    "hotbar_grid@hud.hotbar_grid": {}
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "gradient_experience_bar_progress": {
+    "type": "image",
+    "size": [180.0, 5.0],
+    "layer": 2,
+    "alpha": 1.0,
+    "texture": "cozy/icon/experience_bar_progress/experience_bar_progress_merged",
+    "uv": "@hud.experience_bar_progress_animation",
+    "uv_size": [728.0, 20.0],
+    "disable_anim_fast_forward": true
+  },
+
+  "experience_bar_progress_animation": {
+    "anim_type": "flip_book",
+    "initial_uv": [0.0, 0.0],
+    "frame_count": 8,
+    "frame_step": 728,
+    "fps": 0.05,
+    "reversible": true,
+    "easing": "linear"
+  },
+
+  "locator_bar": {
+    "ignored": true
+  },
+
+  "centered_gui_elements_at_bottom_middle": {
+    "type": "panel",
+    "size": [180.0, 50.0],
+    "offset": [0.0, 3.5],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "bindings": [
+      {
+        "binding_name": "#hud_visible_centered",
+        "binding_name_override": "#visible",
+        "binding_type": "global"
+      }
+    ],
+    "controls": [
+      {
+        "heart_rend@heart_renderer": {
+          "offset": [-1.0, -40.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left"
+        }
+      },
+      {
+        "horse_heart_rend_0@horse_heart_renderer": {
+          "offset": [180.0, -56.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#creative_horse_hearts",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "horse_heart_rend_1@horse_heart_renderer": {
+          "offset": [180.0, -50.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#survival_horse_hearts",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "armor_rend@armor_renderer": {
+          "offset": [-1.0, -40.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left"
+        }
+      },
+      {
+        "hunger_rend@hunger_renderer": {
+          "offset": [180.0, -40.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left"
+        }
+      },
+      {
+        "bubbles_rend_0@bubbles_renderer": {
+          "offset": [180.0, -50.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#is_not_riding_bubbles",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "bubbles_rend_1@bubbles_renderer": {
+          "offset": [180.0, -50.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#is_riding_bubbles",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "exp_rend@exp_progress_bar_and_hotbar": {}
+      }
+    ]
+  },
+
+  "progress_text_label": {
+    "font_type": "$cozy_global_font_type"
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch": {
+    "type": "panel",
+    "size": [180.0, 50.0],
+    "offset": [0.0, 3.5],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "bindings": [
+      {
+        "binding_name": "#hud_visible_centered_touch",
+        "binding_name_override": "#visible",
+        "binding_type": "global"
+      }
+    ],
+    "controls": [
+      {
+        "heart_rend@heart_renderer": {
+          "offset": [-1.0, -40.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left"
+        }
+      },
+      {
+        "horse_heart_rend_0@horse_heart_renderer": {
+          "offset": [180.0, -56.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#creative_horse_hearts",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "horse_heart_rend_1@horse_heart_renderer": {
+          "offset": [180.0, -50.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#survival_horse_hearts",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "armor_rend@armor_renderer": {
+          "offset": [-1.0, -40.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left"
+        }
+      },
+      {
+        "hunger_rend@hunger_renderer": {
+          "offset": [180.0, -40.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left"
+        }
+      },
+      {
+        "bubbles_rend_0@bubbles_renderer": {
+          "offset": [180.0, -50.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#is_not_riding_bubbles",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "bubbles_rend_1@bubbles_renderer": {
+          "offset": [180.0, -50.0],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "bindings": [
+            {
+              "binding_name": "#is_riding_bubbles",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "exp_rend@exp_progress_bar_and_hotbar": {}
+      }
+    ]
+  },
+
+  "borderless_button@common.button": {
+    "controls": []
+  },
+
+  "hotbar_slot_image": {
+    "type": "image",
+    "size": "$hotbar_slot_image_size",
+    "$hotbar_slot_image_size|default": [20.0, 22.0],
+    "offset": [0.0, 0.0],
+    "layer": 100,
+    "alpha": 0.0
+  },
+
+  "subtitle_container_content": {
+    "ignored": "$cozy_java_subtitles"
+  },
+
+  "hud_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "cozy_hud_content@cozy_screen:hud.cozy_hud_content": {}
+          }
+        ]
+      }
+    ]
+  }
+}

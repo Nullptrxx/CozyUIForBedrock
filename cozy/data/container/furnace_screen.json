@@ -1,0 +1,201 @@
+{
+  "namespace": "cozy_screen:furnace",
+
+  "furnace_screen@screen_content": {
+    "$container": "furnace"
+  },
+
+  "blast_furnace_screen@screen_content": {
+    "$container": "blast_furnace"
+  },
+
+  "smoker_screen@screen_content": {
+    "$container": "smoker"
+  },
+
+  "screen_content": {
+    "type": "panel",
+    "size": ["100.0%", "100.0%"],
+    "layer": 10,
+    "controls": [
+      {
+        "screen_panel@cozy_common:container.screen_base": {
+          "$size": [176.0, 166.0],
+          "controls": [
+            {
+              "container_exit_button@cozy_common:container.container_exit_button": {}
+            },
+            {
+              "furnace_panel_top_half@cozy_screen:furnace.furnace_panel_top_half": {}
+            },
+            {
+              "hotbar_inventory_content@cozy_common:container.hotbar_inventory_content": {}
+            },
+            {
+              "container_utils_content@cozy_common:container.container_utils_content": {}
+            },
+            {
+              "tab_toggle_stack_panel@cozy_feature:quick_item.tab_toggle_stack_panel": {}
+            },
+            {
+              "gamepad_cursor@cozy_common:container.gamepad_cursor_button": {}
+            },
+            {
+              "flying_item_renderer@common.flying_item_renderer": {
+                "layer": 20
+              }
+            },
+            {
+              "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+              "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+            },
+            {
+              "container_label@cozy_screen:furnace.container_label": {}
+            }
+          ]
+        }
+      },
+      {
+        "touch_penetration_fix@cozy_common:container.touch_penetration_fix": {}
+      },
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@cozy_common:container.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {}
+      }
+    ]
+  },
+  
+  "container_label": {
+    "type": "label",
+    "size": ["default", "10.0px"],
+    "offset": [0.0, 0.0],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "layer": 16,
+    "color": "$title_text_color",
+    "text": "$container_title"
+  },
+
+  "furnace_panel_top_half": {
+    "type": "stack_panel",
+    "size": ["100.0%c", "100.0%cm"],
+    "offset": ["10.0%c", "20.2%x"],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "orientation": "horizontal",
+    "controls": [
+      {
+        "input_panel": {
+          "type": "stack_panel",
+          "size": ["101.0%cm", "100.0%c"],
+          "controls": [
+            {
+              "ingredient_item@cozy_common:container.container_item": {
+                "$item_collection_name": "furnace_ingredient_items"
+              }
+            },
+            {
+              "flame_panel": {
+                "type": "panel",
+                "size": ["100.0%sm", "100.0%sm + 2.0px"],
+                "controls": [
+                  {
+                    "flame_full": {
+                      "type": "image",
+                      "size": ["71.50715071507%", "68.42105263157%"],
+                      "layer": 5,
+                      "texture": "('cozy/sprites/' + $container + '/flame_full')",
+                      "clip_direction": "down",
+                      "bindings": [
+                        {
+                          "binding_condition": "always",
+                          "binding_name": "#furnace_flame_ratio",
+                          "binding_name_override": "#clip_ratio"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "fuel_item@cozy_common:container.container_item": {
+                "$item_collection_name": "furnace_fuel_items"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "arrow_panel": {
+          "type": "panel",
+          "size": ["100.0%c + 16.0px", "100.0%sm"],
+          "controls": [
+            {
+              "arrow": {
+                "type": "image",
+                "size": "$size",
+                "$size": ["22.0px", "15px"],
+                "layer": 5,
+                "texture": "('cozy/sprites/' + $container + '/arrow_full')",
+                "clip_direction": "left",
+                "anims": "$anims",
+                "animation_reset_name": "$animation_reset_name",
+                "bindings": [
+                  {
+                    "binding_condition": "always",
+                    "binding_name": "#furnace_arrow_ratio",
+                    "binding_name_override": "#clip_ratio"
+                  }
+                ],
+                "variables": [
+                  {
+                    "$anims": [
+                      "@cozy_animations:container.container_animation_size_exit_push",
+                      "@cozy_animations:container.container_animation_size_exit_pop",
+                      "@cozy_animations:container.container_animation_size_enter_pop",
+                      "@cozy_animations:container.container_animation_size_enter_push"
+                    ],
+                    "$animation_reset_name": "screen_animation_reset",
+                    "requires": "($cozy_container_animation_types = scale)"
+                  },
+                  {
+                    "$anims": [],
+                    "$animation_reset_name": "screen_animation_reset",
+                    "requires": "($cozy_container_animation_types = translation)"
+                  },
+                  {
+                    "$anims": [],
+                    "$animation_reset_name": "screen_animation_reset",
+                    "requires": "($cozy_container_animation_types = none)"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "output_panel": {
+          "type": "panel",
+          "size": ["100.0%c", "100.0%sm"],
+          "controls": [
+            {
+              "output_item@cozy_common:container.container_item": {
+                "$size": [26.0, 26.0],
+                "$item_collection_name": "furnace_output_items"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

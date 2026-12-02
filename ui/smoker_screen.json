@@ -1,0 +1,19 @@
+{
+  "namespace": "smoker",
+  
+  "smoker_screen@furnace.furnace_screen": {
+    "force_render_below": "$cozy_container_hud_render",
+    "$container": "smoker",
+    "$screen_content": "cozy_screen:furnace.smoker_screen",
+    "variables": [
+			{
+				"requires": "$cozy_furnace_recipe_screen",
+				"$screen_content": "cozy_screen:furnace_recipe.screen_content"
+			},
+			{
+				"requires": "(not $cozy_furnace_recipe_screen)",
+				"$screen_content": "cozy_screen:furnace.screen_content"
+			}
+		]
+  }
+}

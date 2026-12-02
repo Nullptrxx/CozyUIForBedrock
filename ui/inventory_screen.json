@@ -1,0 +1,68 @@
+{
+  "inventory_screen@crafting.inventory_screen_base": {
+    "force_render_below": "$cozy_container_hud_render",
+    "$screen_content": "crafting.inventory_screen_content",
+    "$screen_bg_content": "common.empty_panel",
+    "$screen_animations": [
+      "@cozy_animations:container.container_animation_alpha_exit_push",
+      "@cozy_animations:container.container_animation_alpha_exit_pop",
+      "@cozy_animations:container.container_animation_alpha_enter_pop",
+      "@cozy_animations:container.container_animation_alpha_enter_push"
+    ],
+    "close_on_player_hurt": "$cozy_close_container_on_hurt"
+  },
+  
+  "crafting_screen@crafting.inventory_screen_base": {
+    "force_render_below": "$cozy_container_hud_render",
+    "$screen_content": "cozy_screen:inventory.crafting_screen_content",
+    "$screen_bg_content": "common.empty_panel",
+    "$screen_animations": [
+      "@cozy_animations:container.container_animation_alpha_exit_push",
+      "@cozy_animations:container.container_animation_alpha_exit_pop",
+      "@cozy_animations:container.container_animation_alpha_enter_pop",
+      "@cozy_animations:container.container_animation_alpha_enter_push"
+    ],
+    "close_on_player_hurt": "$cozy_close_container_on_hurt"
+  },
+
+  "inventory_screen_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "creative_inventory@cozy_screen:creative_inventory.screen_content": {
+          "ignored": "(not $cozy_java_creative_inventory_style)",
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#is_creative_mode",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "survival_inventory0@cozy_screen:inventory.screen_content": {
+          "ignored": "$cozy_java_creative_inventory_style",
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#is_creative_mode",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "survival_inventory@cozy_screen:inventory.screen_content": {
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "(not #is_creative_mode)",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

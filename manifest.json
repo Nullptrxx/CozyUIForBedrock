@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "Version: 1.1.9\n移植: OtrEndPluer\nQQ下载&问题反馈群: 1091237699",
+    "name": "§fCozyUI §6Redux§f",
+    "uuid": "6f747245-6e64-706c-7565-720000000000",
+    "version": [1, 1, 9],
+    "min_engine_version": [1, 13, 0]
+  },
+  "modules": [
+    {
+      "description": "Nothing",
+      "type": "resources",
+      "uuid": "6f747245-6e64-706c-7565-720000000001",
+      "version": [1, 1, 8]
+    }
+  ],
+  "subpacks": [
+    {
+      "folder_name": "CompatMode",
+      "name": "兼容模式",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "StrictMode",
+      "name": "严格模式",
+      "memory_tier": 0
+    }
+  ],
+  "settings": [
+    {
+      "type": "label",
+      "text": "  子包说明:\n  【兼容模式】可与其他UI资源包共存,兼容性更好,但可能存在部分显示冲突。\n  【严格模式】不兼容其他UI资源包,仅保证本包独立运行时效果最佳。\n  请在游戏设置的资源包选项中选择对应子包。\n\n  目前兼容的资源包:\n  -Better Enchanted Books"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "@Fogg05",
+      "@OtrEndPluer"
+    ],
+    "license": "GNU General Public License version 3.0",
+    "github": "https://github.com/Itzvito/CozyUI-ForBedrock",
+    "url": "https://b23.tv/NQZ80P9"
+  }
+}
+
+// By OtrEndPluer. 

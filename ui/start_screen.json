@@ -1,0 +1,28 @@
+{
+  "start_screen": {
+    "button_mappings": [
+      {
+        "ignored": "(not $can_quit)",
+        "from_button_id": "button.menu_cancel",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "global"
+      },
+      {
+        "ignored": "(not $nx_os)",
+        "from_button_id": "button.controller_select",
+        "to_button_id": "button.menu_offline",
+        "mapping_type": "global"
+      }
+    ],
+    "variables": [
+      {
+        "$screen_content": "cozy_screen:start.screen_content",
+        "requires": "$cozy_java_start_screen"
+      },
+      {
+        "$screen_content": "start.start_screen_content",
+        "requires": "(not $cozy_java_start_screen)"
+      }
+    ]
+  }
+}

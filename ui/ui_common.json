@@ -1,0 +1,52 @@
+{
+  "base_screen": {
+    "$settings_spatial_pattern_fix_enabled": false
+  },
+
+  "screen_background": {
+    "alpha": 0.0
+  },
+
+  "stack_count_label": {
+    "font_type": "$cozy_stack_count_label_font_type"
+  },
+
+  "empty_progress_bar": {
+    "type": "image",
+    "color": "#color",
+    "texture": "cozy/sprites/boss_bar/white_background"
+  },
+
+  "filled_progress_bar": {
+    "type": "image",
+    "color": "#color",
+    "texture": "cozy/sprites/boss_bar/white_progress",
+    "clip_direction": "left",
+    "bindings": [
+      {
+        "binding_name": "#progress_percentage",
+        "binding_name_override": "#clip_ratio"
+      }
+    ]
+  },
+
+  "bundle_tooltip_wrapper": {
+    "type": "panel",
+    "size": ["100.0%", "100.0%"],
+    "ignored": false,
+    "bindings": [
+      {
+        "binding_name": "#is_container_screen",
+        "binding_name_override": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "bundle_tooltip_factory_wrapper@cozy_common:bundle_tooltip.bundle_tooltip_factory_wrapper": {}
+      },
+      {
+        "bundle_touch_tooltip@cozy_common:bundle_tooltip.bundle_touch_tooltip": {}
+      }
+    ]
+  }
+}

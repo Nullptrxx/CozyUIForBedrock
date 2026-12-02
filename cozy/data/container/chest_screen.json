@@ -1,0 +1,406 @@
+{
+  "namespace": "cozy_screen:chest",
+
+  "small_chest_screen_panel@cozy_screen:chest.screen_content": {
+    "$size": [176.0, 166.0]
+  },
+
+  "large_chest_screen_panel@cozy_screen:chest.screen_content": {
+    "$size": [176.0, 220.0]
+  },
+
+  "screen_content": {
+    "type": "panel",
+    "size": ["100.0%", "100.0%"],
+    "layer": 10,
+    "controls": [
+      {
+        "screen_panel@cozy_common:container.screen_base": {
+          "$size": "$size",
+          "controls": [
+            {
+              "container_label@cozy_screen:chest.container_label": {}
+            },
+            {
+              "chest_stealer@cozy_feature:chest_stealer.tab_toggle_stack_panel_small": {
+                "ignored": "($container = large_chest)"
+              }
+            },
+            {
+              "large_tab@cozy_feature:chest_stealer.tab_toggle_stack_panel_large": {
+                "ignored": "(not ($container = large_chest))"
+              }
+            },
+            {
+              "container_exit_button@cozy_common:container.container_exit_button": {}
+            },
+            {
+              "chest_gird_panel@cozy_screen:chest.small_chest_gird_panel": {
+                "offset": [0.0, "114514.1919810%cm"],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "ignored": "(not (($container = small_chest) or ($container = shulker_box) or ($container = new_ender_chest)))"
+              }
+            },
+            {
+              "ender_chest_gird_panel@cozy_screen:chest.small_chest_gird_panel": {
+                "offset": [0.0, "114514.1919810%cm - 2.0px"],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "ignored": "(not ($container = ender_chest))"
+              }
+            },
+            {
+              "large_chest_gird_panel@cozy_screen:chest.large_chest_gird_panel": {
+                "offset": [0.0, "114514.1919810%cm"],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "ignored": "(not ($container = large_chest))"
+              }
+            },
+            {
+              "hotbar_inventory_content@cozy_common:container.hotbar_inventory_content": {}
+            },
+            {
+              "container_utils_content@cozy_common:container.container_utils_content": {}
+            },
+            {
+              "tab_toggle_stack_panel@cozy_feature:quick_item.tab_toggle_stack_panel": {}
+            },
+            {
+              "gamepad_cursor@cozy_common:container.gamepad_cursor_button": {}
+            },
+            {
+              "flying_item_renderer@common.flying_item_renderer": {
+                "layer": 100
+              }
+            },
+            {
+              "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+              "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+            }
+          ]
+        }
+      },
+      {
+        "touch_penetration_fix@cozy_common:container.touch_penetration_fix": {}
+      },
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@cozy_common:container.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {}
+      }
+    ]
+  },
+
+  "shulker_screen_panel": {
+    "type": "panel",
+    "size": ["100.0%", "100.0%"],
+    "layer": 10,
+    "controls": [
+      {
+        "screen_panel@cozy_common:container.screen_base": {
+          "$size": [176.0, 166.0],
+          "controls": [
+            {
+              "container_label@cozy_screen:chest.container_label": {}
+            },
+            {
+              "chest_stealer@cozy_feature:chest_stealer.tab_toggle_stack_panel_small": {}
+            },
+            {
+              "chest_gird_panel@cozy_screen:chest.small_chest_gird_panel": {
+                "offset": [0.0, "114514.1919810%cm"],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle"
+              }
+            },
+            {
+              "container_exit_button@cozy_common:container.container_exit_button": {}
+            },
+            {
+              "hotbar_inventory_content@cozy_common:container.hotbar_inventory_content": {}
+            },
+            {
+              "container_utils_content@cozy_common:container.no_bg_inventory_utils_content": {}
+            },
+            {
+              "tab_toggle_stack_panel@cozy_feature:quick_item.tab_toggle_stack_panel": {}
+            },
+            {
+              "gamepad_cursor@cozy_common:container.gamepad_cursor_button": {}
+            },
+            {
+              "flying_item_renderer@common.flying_item_renderer": {
+                "layer": 100
+              }
+            },
+            {
+              "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+              "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+            },
+            {
+              "shulker_colorful_background_content@cozy_screen:chest.shulker_colorful_background_content": {}
+            }
+          ]
+        }
+      },
+      {
+        "touch_penetration_fix@cozy_common:container.touch_penetration_fix": {}
+      },
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@cozy_common:container.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {}
+      }
+    ]
+  },
+
+  "container_label": {
+    "type": "label",
+    "size": ["default", "10.0px"],
+    "offset": [7.0, 5.0],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "layer": 16,
+    "color": "$title_text_color",
+    "text": "$container_title"
+  },
+
+  "small_chest_gird_panel": {
+    "type": "stack_panel",
+    "size": ["100.0%cm", "100.0%c"],
+    "orientation": "vertical",
+    "controls": [
+      {
+        "line0@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "top@cozy_common:container.container_item_stack_template": {
+          "$index": 0,
+          "$item_collection_name": "container_items"
+        }
+      },
+      {
+        "line1@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "middle@cozy_common:container.container_item_stack_template": {
+          "$index": 9,
+          "$item_collection_name": "container_items"
+        }
+      },
+      {
+        "line2@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "bottom@cozy_common:container.container_item_stack_template": {
+          "$index": 18,
+          "$item_collection_name": "container_items"
+        }
+      }
+    ]
+  },
+
+  "large_chest_gird_panel": {
+    "type": "stack_panel",
+    "size": ["100.0%cm", "100.0%c"],
+    "orientation": "vertical",
+    "controls": [
+      {
+        "top1@cozy_common:container.container_item_stack_template": {
+          "$index": 0,
+          "$item_collection_name": "container_items"
+        }
+      },
+      // {"line1@cozy_common:container.container_stack_panel_line": {}},
+      {
+        "top0@cozy_common:container.container_item_stack_template": {
+          "$index": 9,
+          "$item_collection_name": "container_items"
+        }
+      },
+      {
+        "line2@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "middle1@cozy_common:container.container_item_stack_template": {
+          "$index": 18,
+          "$item_collection_name": "container_items"
+        }
+      },
+      {
+        "line3@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "middle0@cozy_common:container.container_item_stack_template": {
+          "$index": 27,
+          "$item_collection_name": "container_items"
+        }
+      },
+      {
+        "line4@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "bottom1@cozy_common:container.container_item_stack_template": {
+          "$index": 36,
+          "$item_collection_name": "container_items"
+        }
+      },
+      {
+        "line5@cozy_common:container.container_stack_panel_line": {}
+      },
+      {
+        "bottom0@cozy_common:container.container_item_stack_template": {
+          "$index": 45,
+          "$item_collection_name": "container_items"
+        }
+      }
+    ]
+  },
+
+  "shulker_colorful_background_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "normal@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "normal",
+          "$tag": "",
+          "visible": true,
+          "layer": 0,
+          "bindings": []
+        }
+      },
+      {
+        "white_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "white",
+          "$tag": "§f§r"
+        }
+      },
+      {
+        "orange_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "orange",
+          "$tag": "§6§r"
+        }
+      },
+      {
+        "magenta_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "magenta",
+          "$tag": "§d§r"
+        }
+      },
+      {
+        "light_blue_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "light_blue",
+          "$tag": "§b§r"
+        }
+      },
+      {
+        "yellow_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "yellow",
+          "$tag": "§e§r"
+        }
+      },
+      {
+        "lime_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "lime",
+          "$tag": "§a§r"
+        }
+      },
+      {
+        "pink_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "pink",
+          "$tag": "§r§r"
+        }
+      },
+      {
+        "gray_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "gray",
+          "$tag": "§8§r"
+        }
+      },
+      {
+        "light_gray_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "light_gray",
+          "$tag": "§7§r"
+        }
+      },
+      {
+        "cyan_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "cyan",
+          "$tag": "§3§r"
+        }
+      },
+      {
+        "purple_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "purple",
+          "$tag": "§5§r"
+        }
+      },
+      {
+        "blue_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "blue",
+          "$tag": "§9§r"
+        }
+      },
+      {
+        "brown_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "brown",
+          "$tag": "§4§r"
+        }
+      },
+      {
+        "green_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "green",
+          "$tag": "§2§r"
+        }
+      },
+      {
+        "red_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "red",
+          "$tag": "§c§r"
+        }
+      },
+      {
+        "black_shulker_box@cozy_screen:chest.shulker_dialog_background_base": {
+          "$color": "black",
+          "$tag": "§0§r"
+        }
+      }
+    ]
+  },
+
+  "shulker_dialog_background_base": {
+    "type": "image",
+    "visible": false,
+    "layer": 2,
+    "texture": "('cozy/gui/shulker/' + $color)",
+    "bindings": [
+      {
+        "binding_name": "#item_id_aux",
+        "binding_type": "collection",
+        "binding_collection_name": "container_items"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(('%.6s' * (#shulker_color + (#item_id_aux - #item_id_aux))) = $tag)",
+        "target_property_name": "#visible"
+      }
+    ],
+    "property_bag": {
+      "#shulker_color": "$container_title"
+    }
+  }
+}
